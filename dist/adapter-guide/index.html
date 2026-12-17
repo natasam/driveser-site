@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b1017">
+  <meta name="description" content="Check which ELM327-compatible OBD2 adapter connections Driveser supports on iPhone and Android.">
+  <title>OBD2 adapter compatibility — Driveser</title>
+  <link rel="icon" href="../assets/driveser.png" type="image/png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="../" aria-label="Driveser home"><img src="../assets/driveser.png" width="36" height="36" alt="">Driveser</a>
+      <nav aria-label="Main navigation"><a href="../#demo">Demo</a><a href="./" aria-current="page">Compatibility</a><a href="../#pro">Pricing</a></nav>
+      <a class="button button-outline nav-action" href="../#demo">Try the demo</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="guide-hero">
+      <div class="wrap">
+        <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Compatibility</p>
+        <h1>Check your adapter.</h1>
+        <p class="lead">Driveser works with ELM327-compatible OBD2 adapters. Check the connection type listed on your adapter or its packaging.</p>
+      </div>
+    </section>
+    <div class="wrap guide-body">
+      <section aria-labelledby="checker-heading" class="guide-checker">
+        <h2 id="checker-heading">Match your phone.</h2>
+        <form data-adapter-check hidden>
+          <label for="platform">Phone</label>
+          <select id="platform" name="platform">
+            <option value="iphone">iPhone</option>
+            <option value="android">Android</option>
+          </select>
+          <label for="adapter">Adapter connection</label>
+          <select id="adapter" name="adapter">
+            <option value="">Select a connection</option>
+            <option value="ble">Bluetooth Low Energy (BLE)</option>
+            <option value="wifi">Wi-Fi</option>
+            <option value="classic">Classic Bluetooth (often uses a PIN)</option>
+            <option value="locked">Adapter locked to its maker’s app</option>
+            <option value="unknown">I’m not sure</option>
+          </select>
+          <p class="guide-result" role="status" aria-live="polite">Choose a connection type to see what Driveser supports.</p>
+        </form>
+        <p class="guide-footnote">Connection types are a starting point. Driveser checks recognition with your specific adapter before offering Pro.</p>
+      </section>
+      <section aria-labelledby="connections-heading">
+        <h2 id="connections-heading">Connection types</h2>
+        <table class="matrix">
+          <thead><tr><th scope="col">Connection</th><th scope="col">iPhone</th><th scope="col">Android</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Bluetooth LE</th><td>Supported</td><td>Supported</td></tr>
+            <tr><th scope="row">Wi-Fi</th><td>Supported</td><td>Supported</td></tr>
+            <tr><th scope="row">Classic Bluetooth</th><td>Unsupported</td><td>Supported</td></tr>
+            <tr><th scope="row">Locked to maker’s app</th><td>Unsupported</td><td>Unsupported</td></tr>
+          </tbody>
+        </table>
+        <p class="guide-footnote">Your car must support OBD2. Available codes, sensors and vehicle systems depend on what the car reports.</p>
+        <a class="button button-primary" href="../#demo">See a sample scan</a>
+      </section>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="../" aria-label="Driveser home"><img src="../assets/driveser.png" width="32" height="32" alt="">Driveser</a>
+      <nav aria-label="Footer navigation"><a href="../#demo">Demo</a><a href="../#pro">Pricing</a></nav>
+    </div>
+  </footer>
+</body>
+</html>
