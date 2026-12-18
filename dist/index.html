@@ -3,16 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0b1017">
   <meta name="description" content="Driveser is an OBD2 diagnostics app for iPhone and Android. Read supported fault codes and live data, ask AI about your scan, and share a report with your workshop.">
   <meta property="og:title" content="Driveser — Know what your car is telling you">
   <meta property="og:description" content="OBD2 diagnostics, AI chat and shareable workshop reports. Your adapter is recognized before any purchase.">
   <meta property="og:type" content="website">
+  <link rel="canonical" href="https://driveser.eu/">
+  <meta property="og:url" content="https://driveser.eu/">
+  <meta property="og:image" content="https://driveser.eu/assets/19_codes.png">
+  <meta name="twitter:card" content="summary_large_image">
   <title>Driveser — OBD2 car diagnostics &amp; AI help</title>
   <link rel="icon" href="assets/driveser.png" type="image/png">
   <link rel="stylesheet" href="assets/site.css">
   <script src="assets/site.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://driveser.eu/#website", "url": "https://driveser.eu/", "name": "Driveser", "inLanguage": "en"}, {"@type": "MobileApplication", "@id": "https://driveser.eu/#app", "name": "Driveser: OBD scan your car", "alternateName": "Driveser", "url": "https://driveser.eu/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Android", "installUrl": "https://play.google.com/store/apps/details?id=app.driveser", "sameAs": ["https://play.google.com/store/apps/details?id=app.driveser"], "description": "OBD2 car diagnostics app. Reads fault codes, emissions self-checks and live data through an ELM327-compatible adapter, explains them in plain language and makes a PDF report for the workshop. Read-only: it never clears codes or changes settings.", "image": "https://driveser.eu/assets/driveser.png", "screenshot": "https://driveser.eu/assets/19_codes.png", "author": {"@type": "Person", "name": "Natasa Misic"}, "offers": [{"@type": "Offer", "name": "Driveser Pro yearly", "price": "14.99", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Driveser Pro lifetime", "price": "59.99", "priceCurrency": "EUR"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which OBD2 adapters work with Driveser?", "acceptedAnswer": {"@type": "Answer", "text": "Driveser supports ELM327-compatible OBD2 adapters that connect by Bluetooth Low Energy (BLE) or Wi-Fi on iPhone and Android. Android also supports classic Bluetooth adapters, often the ones that pair with a PIN. iPhone requires BLE or Wi-Fi. Adapters made only for their own manufacturer’s app may use a proprietary connection and won’t work with Driveser. Driveser checks your adapter before offering Pro."}}, {"@type": "Question", "name": "What can Driveser read?", "acceptedAnswer": {"@type": "Answer", "text": "Driveser reads standard OBD2 data your car makes available, including supported fault codes, live sensor readings and emissions self-checks. Coverage varies by vehicle. Systems such as ABS and airbags often require manufacturer-specific diagnostics."}}, {"@type": "Question", "name": "Does Driveser change anything in my car?", "acceptedAnswer": {"@type": "Answer", "text": "Driveser only reads fault codes and available vehicle data, then explains the results in plain language. It does not clear codes or change your car’s settings."}}, {"@type": "Question", "name": "What does AI chat use to answer?", "acceptedAnswer": {"@type": "Answer", "text": "With your permission, free-text questions use a summary of the scan for context. Built-in quick questions use your readings on the phone."}}, {"@type": "Question", "name": "Can I use Driveser when shopping for a used car?", "acceptedAnswer": {"@type": "Answer", "text": "Use the used-car check to review codes, self-checks and available reset counters. Bring those findings to an independent inspection to check things an OBD2 scan can’t see, such as wear or past damage."}}]}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -47,7 +51,7 @@
         <h1 id="headline">Know what your<br> car is telling you.</h1>
         <div class="hero-stores" aria-label="Driveser app stores">
           <button class="store-button" type="button" disabled><span class="store-platform">iPhone</span><strong>App Store</strong><small>Coming soon</small></button>
-          <button class="store-button" type="button" disabled><span class="store-platform">Android</span><strong>Google Play</strong><small>Coming soon</small></button>
+          <a class="store-button" href="https://play.google.com/store/apps/details?id=app.driveser&utm_source=website&utm_medium=owned&utm_campaign=driveser_site"><span class="store-platform">Android</span><strong>Google Play</strong><small>Get it now</small></a>
         </div>
         <p class="hero-description">Read fault codes and live data, ask AI about your scan, and take a report to the workshop.</p>
         <div class="actions">
@@ -121,7 +125,7 @@
         </div>
         <div class="price-offer">
           <p class="price"><strong>€14.99</strong><span> / year</span></p>
-          <p>Billed yearly in the app. A compatible adapter is required and sold separately.</p>
+          <p>Billed yearly in the app, or pay €59.99 once for lifetime Pro. A compatible adapter is required and sold separately.</p>
           <a class="button button-primary" href="#demo">Explore the free demo</a>
           <p class="price-note">The app offers Pro after it recognizes your adapter.</p>
         </div>
@@ -160,7 +164,7 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <a class="brand" href="./" aria-label="Driveser home"><img src="assets/driveser.png" width="32" height="32" alt="">Driveser</a>
-      <nav aria-label="Footer navigation"><a href="#demo">Demo</a><a href="adapter-guide/">Adapter guide</a><a href="#pro">Pricing</a></nav>
+      <nav aria-label="Footer navigation"><a href="#demo">Demo</a><a href="adapter-guide/">Adapter guide</a><a href="#pro">Pricing</a><a href="https://natasam.github.io/driveser/privacy/">Privacy</a></nav>
     </div>
   </footer>
 </body>
