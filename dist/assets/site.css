@@ -220,3 +220,12 @@ details p { padding-bottom: 1.25rem; color: var(--muted); max-width: 62ch; }
 
 a.store-button { display: inline-block; text-decoration: none; }
 a.store-button:hover, a.store-button:focus-visible { border-color: #fff; background: #0b1420f2; }
+
+/* Guide articles (tools/build_guides.py) */
+.guide-article { max-width: 46rem; padding-block: 1rem clamp(4rem, 8vw, 7rem); }
+.guide-article h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); margin: 2.6rem 0 1rem; }
+.guide-article h3 { font-size: 1.1rem; margin: 1.6rem 0 .4rem; }
+.guide-article p, .guide-article li { color: var(--cream); line-height: 1.65; }
+.guide-article ol { padding-left: 1.3rem; display: grid; gap: .55rem; }
+.guide-article .guide-cta { margin-top: 2.6rem; }
+.guide-hero h1 { max-width: 22ch; }
