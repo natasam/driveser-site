@@ -5,6 +5,7 @@ The two home pages, dist/index.html and dist/de/index.html, are edited by hand."
 import html, json, os
 
 from adapter_pages import ADAPTER_PAGES, adapter_body
+from code_pages import code_body, code_pages, code_translations
 
 HOME = "https://driveser.eu/"
 PLAY = "https://play.google.com/store/apps/details?id=app.driveser&utm_source=website&utm_medium=owned&utm_campaign=driveser_guides"
@@ -17,18 +18,18 @@ TRANSLATIONS = [
   {"en": "", "de": "de/"},
   {"en": "adapter-guide/", "de": "de/obd2-adapter/"},
   {"en": "guides/read-fault-codes-with-phone/", "de": "de/fehlercodes-auslesen-mit-dem-handy/"},
-]
+] + code_translations()
 
 # Texts around the page content.
 UI = {
   "en": dict(home="", adapters="adapter-guide/", skip="Skip to content", brand="Driveser home", nav="Main navigation",
     footer_nav="Footer navigation", demo="Demo", adapter_link="Adapters", pricing="Pricing", try_demo="Try the demo",
     share="share-en.jpg", more_apps="Explore more apps", other="de", other_name="Deutsch", privacy="Privacy",
-    links=[("guides/read-fault-codes-with-phone/", "Read fault codes"), ("guides/used-car-obd-check/", "Used-car check")]),
+    links=[("codes/", "Fault codes"), ("guides/read-fault-codes-with-phone/", "Read fault codes"), ("guides/used-car-obd-check/", "Used-car check")]),
   "de": dict(home="de/", adapters="de/obd2-adapter/", skip="Zum Inhalt springen", brand="Driveser Startseite", nav="Hauptnavigation",
     footer_nav="Fußnavigation", demo="Demo", adapter_link="Adapter", pricing="Preise", try_demo="Demo ansehen",
     share="share-de.jpg", more_apps="Weitere Apps", other="en", other_name="English", privacy="Datenschutz (Englisch)",
-    links=[("de/fehlercodes-auslesen-mit-dem-handy/", "Fehlercodes auslesen")]),
+    links=[("de/fehlercodes/", "Fehlercodes"), ("de/fehlercodes-auslesen-mit-dem-handy/", "Fehlercodes auslesen")]),
 }
 
 GUIDES = [
@@ -143,8 +144,8 @@ def page(g, body):
         {"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in g["faq"]]},
         {"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Driveser", "item": HOME + ui["home"]},
-            {"@type": "ListItem", "position": 2, "name": g["title"], "item": url}]}]}
+            {"@type": "ListItem", "position": i, "name": name, "item": HOME + path} for i, (path, name) in enumerate(
+                [(ui["home"], "Driveser")] + ([g["parent"]] if "parent" in g else []) + [(g["path"], g["title"])], 1)]}]}
     current = ' aria-current="page"' if g["path"] == ui["adapters"] else ""
     script = f'  <script src="{up}assets/site.js" defer></script>\n' if g.get("script") else ""
     other = f'<a href="{up}{other_language(g["path"], g["lang"])}" lang="{ui["other"]}" hreflang="{ui["other"]}">{ui["other_name"]}</a>'
@@ -182,7 +183,7 @@ def page(g, body):
     </div>
   </header>
   <main id="main">
-    <section class="guide-hero">
+    <section class="guide-hero{' code-hero' if 'code' in g else ''}">
       <div class="wrap">
         <p class="eyebrow"><span class="signal" aria-hidden="true"></span> {E(g['eyebrow'])}</p>
         <h1>{E(g['title'])}</h1>
@@ -202,9 +203,9 @@ def page(g, body):
 """
 
 paths = ["", "de/"]
-for g, body in [(g, adapter_body) for g in ADAPTER_PAGES] + [(g, guide_body) for g in GUIDES]:
+for g, body in [(g, adapter_body) for g in ADAPTER_PAGES] + [(g, code_body) for g in code_pages()] + [(g, guide_body) for g in GUIDES]:
     d = os.path.join("dist", g["path"]); os.makedirs(d, exist_ok=True)
-    content = body(g, faq_html, PLAY) if body is adapter_body else body(g)
+    content = body(g) if body is guide_body else body(g, faq_html, PLAY)
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(g, content)); paths.append(g["path"])
 open("dist/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{HOME}{p}</loc><lastmod>{UPDATED}</lastmod></url>\n" for p in paths) + "</urlset>\n")
 open("dist/robots.txt", "w").write(f"User-agent: *\nDisallow:\n\nSitemap: {HOME}sitemap.xml\n")

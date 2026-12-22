@@ -11,6 +11,7 @@ The website at https://driveser.eu/, published with GitHub Pages.
 
 - **Home pages:** `dist/index.html` (English) and `dist/de/index.html` (German) are edited by hand. Change both.
 - **Adapter guide** (`dist/adapter-guide/`, `dist/de/obd2-adapter/`): edit the texts in `tools/adapter_pages.py`.
+- **Fault codes** (`dist/codes/`, `dist/de/fehlercodes/`): edit or add codes in `tools/code_pages.py`.
 - **Guides** (`dist/guides/`, `dist/de/fehlercodes-…/`): edit the texts in `tools/build_guides.py`.
 
 After editing a script, run `python3 tools/build_guides.py` and commit `dist/`. It also writes `sitemap.xml` and `robots.txt`; update `UPDATED` in the script when texts change. A page that exists in both languages needs an entry in `TRANSLATIONS`.
