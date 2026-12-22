@@ -1,14 +1,39 @@
 #!/usr/bin/env python3
-"""Guide pages for driveser.eu: one question per page, for search engines and AI assistants.
-Run from the repo root:  python3 tools/build_guides.py   (writes dist/…/index.html, sitemap.xml, robots.txt)"""
+"""Guide and adapter pages for driveser.eu: one question per page, for search engines and AI assistants.
+Run from the repo root:  python3 tools/build_guides.py   (writes dist/…/index.html, sitemap.xml, robots.txt)
+The two home pages, dist/index.html and dist/de/index.html, are edited by hand."""
 import html, json, os
+
+from adapter_pages import ADAPTER_PAGES, adapter_body
 
 HOME = "https://driveser.eu/"
 PLAY = "https://play.google.com/store/apps/details?id=app.driveser&utm_source=website&utm_medium=owned&utm_campaign=driveser_guides"
 
+# When a page's text last changed, for sitemap.xml. Update it with the text.
+UPDATED = "2026-12-22"
+
+# The same page in both languages. Search engines need each version to name itself and the other.
+TRANSLATIONS = [
+  {"en": "", "de": "de/"},
+  {"en": "adapter-guide/", "de": "de/obd2-adapter/"},
+  {"en": "guides/read-fault-codes-with-phone/", "de": "de/fehlercodes-auslesen-mit-dem-handy/"},
+]
+
+# Texts around the page content.
+UI = {
+  "en": dict(home="", adapters="adapter-guide/", skip="Skip to content", brand="Driveser home", nav="Main navigation",
+    footer_nav="Footer navigation", demo="Demo", adapter_link="Adapters", pricing="Pricing", try_demo="Try the demo",
+    share="share-en.jpg", more_apps="Explore more apps", other="de", other_name="Deutsch", privacy="Privacy",
+    links=[("guides/read-fault-codes-with-phone/", "Read fault codes"), ("guides/used-car-obd-check/", "Used-car check")]),
+  "de": dict(home="de/", adapters="de/obd2-adapter/", skip="Zum Inhalt springen", brand="Driveser Startseite", nav="Hauptnavigation",
+    footer_nav="Fußnavigation", demo="Demo", adapter_link="Adapter", pricing="Preise", try_demo="Demo ansehen",
+    share="share-de.jpg", more_apps="Weitere Apps", other="en", other_name="English", privacy="Datenschutz (Englisch)",
+    links=[("de/fehlercodes-auslesen-mit-dem-handy/", "Fehlercodes auslesen")]),
+}
+
 GUIDES = [
   dict(path="guides/read-fault-codes-with-phone/", lang="en", up="../../", eyebrow="Guide",
-    title="How to read your car's fault codes with your phone",
+    title="How to read your car's fault codes with your phone", title_tag="Read car fault codes with your phone (OBD2)",
     description="Read OBD2 fault codes with a phone and a small adapter: what you need, the steps, and what the codes mean. Works on petrol, diesel, hybrid and electric cars.",
     lead="You need three things: a car with an OBD2 port, an ELM327-compatible adapter (about €15–30), and an app. Plug the adapter in, connect the phone, and the app shows what the car reports.",
     sections=[
@@ -25,9 +50,10 @@ GUIDES = [
       ("Can the app clear the check engine light?", "Driveser cannot, on purpose. It only reads: it never clears codes or writes anything to the car. Clearing a code hides the symptom, not the fault."),
       ("What does it cost?", "The demo car is free, so you can see every screen first. Scanning your own car needs Driveser Pro: €14.99 a year, or €59.99 once."),
       ("Does this replace a workshop?", "No. It tells you what the car reports so you can talk to the workshop with facts. If a warning light is on, have the car checked."),
-    ], cta="Get Driveser on Google Play", faq_title="Questions and answers", back="Driveser home"),
+    ], cta="Get Driveser on Google Play", faq_title="Questions and answers",
+    adapter_cta="Which OBD2 adapter fits your phone?"),
   dict(path="guides/used-car-obd-check/", lang="en", up="../../", eyebrow="Guide",
-    title="Used-car check with OBD: what the car can tell you before you buy",
+    title="Used-car check with OBD: what the car can tell you before you buy", title_tag="Used-car check with OBD2 before you buy",
     description="Before buying a used car, read its OBD2 data: fault codes, recently cleared codes, emission self-checks and battery voltage. What to look for in ten minutes.",
     lead="A seller can clear fault codes minutes before you arrive, and the dashboard looks clean. The car still remembers: its emission self-checks reset when codes are cleared, and that is visible through the OBD2 port.",
     sections=[
@@ -46,9 +72,10 @@ GUIDES = [
       ("Will it change anything in the car?", "No. Driveser is read-only by design. It never clears codes, resets or writes anything."),
       ("What do I need?", "An ELM327-compatible OBD2 adapter and the app. On Android: classic Bluetooth, Bluetooth LE or Wi-Fi adapters. On iPhone: Bluetooth LE or Wi-Fi."),
       ("What does it cost?", "The demo car is free. Scanning real cars needs Driveser Pro: €14.99 a year, or €59.99 once. One avoided bad purchase pays for it many times over."),
-    ], cta="Get Driveser on Google Play", faq_title="Questions and answers", back="Driveser home"),
+    ], cta="Get Driveser on Google Play", faq_title="Questions and answers",
+    adapter_cta="Which OBD2 adapter fits your phone?"),
   dict(path="de/fehlercodes-auslesen-mit-dem-handy/", lang="de", up="../../", eyebrow="Ratgeber",
-    title="Fehlercodes am Auto mit dem Handy auslesen: so geht es",
+    title="Fehlercodes am Auto mit dem Handy auslesen: so geht es", title_tag="Fehlerspeicher auslesen mit dem Handy: so geht es",
     description="OBD2-Fehlerspeicher mit Handy und Adapter auslesen: was du brauchst, die Schritte und was die Codes bedeuten. Für Benziner, Diesel, Hybrid und Elektroautos.",
     lead="Du brauchst drei Dinge: ein Auto mit OBD2-Buchse, einen ELM327-kompatiblen Adapter (etwa 15–30 €) und eine App. Adapter einstecken, Handy verbinden, und die App zeigt, was das Auto meldet.",
     sections=[
@@ -64,18 +91,65 @@ GUIDES = [
       ("Was ist der Unterschied zwischen gespeichert, vorläufig und permanent?", "Ein gespeicherter Code ist ein bestätigter Fehler. Ein vorläufiger Code wurde einmal erkannt und ist noch nicht bestätigt. Ein permanenter Code bleibt, bis das Auto die Reparatur selbst geprüft hat, auch wenn jemand den Fehlerspeicher gelöscht hat."),
       ("Kann die App die Motorkontrollleuchte löschen?", "Driveser kann das bewusst nicht. Die App liest nur: Sie löscht keine Codes und schreibt nichts ins Auto. Löschen versteckt das Symptom, nicht den Fehler."),
       ("Was kostet das?", "Das Demo-Auto ist kostenlos, du kannst also erst alle Ansichten ansehen. Für den Scan deines eigenen Autos brauchst du Driveser Pro: 14,99 € im Jahr oder einmalig 59,99 €."),
+      ("Ist die App auf Deutsch?", "Die Oberfläche der App ist zurzeit auf Englisch. Den PDF-Bericht für die Werkstatt gibt es auf Deutsch und Englisch."),
       ("Ersetzt das die Werkstatt?", "Nein. Du erfährst, was das Auto meldet, und kannst mit Fakten in die Werkstatt gehen. Leuchtet eine Warnlampe, lass das Auto prüfen."),
-    ], cta="Driveser bei Google Play holen", faq_title="Fragen und Antworten", back="Driveser Startseite"),
+    ], cta="Driveser bei Google Play holen", faq_title="Fragen und Antworten",
+    adapter_cta="Welcher OBD2-Adapter passt zu deinem Handy?"),
 ]
 
 E = html.escape
 
-def page(g):
-    url = HOME + g["path"]; up = g["up"]
-    schema = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in g["faq"]]}]
+def apps_menu(ui):
+    """The menu with the developer's other apps, as on the home pages."""
+    apps = [("https://talas-balkanmusic.eu/", "Talas Balkan Radio"), ("https://ingred-app.com/", "Ingred"), ("https://whispa-app.com/", "Whispa")]
+    items = "".join(f'<li><a href="{u}">{n}</a></li>' for u, n in apps)
+    return f"""
+        <details class="apps-menu">
+          <summary><span class="apps-long">{E(ui['more_apps'])}</span><span class="apps-short" aria-hidden="true">Apps</span></summary>
+          <ul role="list">{items}</ul>
+        </details>
+      """
+
+def alternates(path):
+    for pair in TRANSLATIONS:
+        if path in pair.values():
+            tags = [f'  <link rel="alternate" hreflang="{lang}" href="{HOME}{p}">' for lang, p in pair.items()]
+            return "\n".join(tags + [f'  <link rel="alternate" hreflang="x-default" href="{HOME}{pair["en"]}">']) + "\n"
+    return ""
+
+def other_language(path, lang):
+    """The same page in the other language, or that language's home page."""
+    other = UI[lang]["other"]
+    return next((pair[other] for pair in TRANSLATIONS if pair[lang] == path), UI[other]["home"])
+
+def faq_html(faq):
+    return "\n".join(f"        <h3>{E(q)}</h3>\n        <p>{E(a)}</p>" for q, a in faq)
+
+def guide_body(g):
     sections = "\n".join(f'        <h2>{E(h)}</h2>\n        <ol>\n' + "\n".join(f"          <li>{E(s)}</li>" for s in steps) + "\n        </ol>" for h, steps in g["sections"])
-    faq = "\n".join(f"        <h3>{E(q)}</h3>\n        <p>{E(a)}</p>" for q, a in g["faq"])
+    ui = UI[g["lang"]]
+    return f"""    <div class="wrap guide-article">
+{sections}
+        <p><a href="{g['up']}{ui['adapters']}">{E(g['adapter_cta'])}</a></p>
+        <h2>{E(g['faq_title'])}</h2>
+{faq_html(g['faq'])}
+        <p class="guide-cta"><a class="button button-primary" href="{E(PLAY)}">{E(g['cta'])}</a></p>
+    </div>"""
+
+def page(g, body):
+    url = HOME + g["path"]; up = g["up"]; ui = UI[g["lang"]]; home = up + ui["home"]
+    title = g.get("title_tag", g["title"])
+    schema = {"@context": "https://schema.org", "@graph": [
+        {"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in g["faq"]]},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Driveser", "item": HOME + ui["home"]},
+            {"@type": "ListItem", "position": 2, "name": g["title"], "item": url}]}]}
+    current = ' aria-current="page"' if g["path"] == ui["adapters"] else ""
+    script = f'  <script src="{up}assets/site.js" defer></script>\n' if g.get("script") else ""
+    other = f'<a href="{up}{other_language(g["path"], g["lang"])}" lang="{ui["other"]}" hreflang="{ui["other"]}">{ui["other_name"]}</a>'
+    menu = apps_menu(ui) if g["path"] == ui["adapters"] else ""
+    links = "".join(f'<a href="{up}{p}">{E(t)}</a>' for p, t in ui["links"] if p != g["path"])
     return f"""<!doctype html>
 <html lang="{g['lang']}">
 <head>
@@ -83,24 +157,28 @@ def page(g):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1017">
   <meta name="description" content="{E(g['description'])}">
-  <meta property="og:title" content="{E(g['title'])} — Driveser">
+  <meta property="og:title" content="{E(g['title'])}">
   <meta property="og:description" content="{E(g['description'])}">
   <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Driveser">
   <link rel="canonical" href="{url}">
-  <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{HOME}assets/driveser.png">
-  <title>{E(g['title'])} — Driveser</title>
+{alternates(g['path'])}  <meta property="og:url" content="{url}">
+  <meta property="og:image" content="{HOME}assets/{ui['share']}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>{E(title)} — Driveser</title>
   <link rel="icon" href="{up}assets/driveser.png" type="image/png">
   <link rel="stylesheet" href="{up}assets/site.css">
-  <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
+{script}  <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main">{E(ui['skip'])}</a>
   <header class="masthead">
     <div class="wrap masthead-inner">
-      <a class="brand" href="{up}" aria-label="Driveser home"><img src="{up}assets/driveser.png" width="36" height="36" alt="">Driveser</a>
-      <nav aria-label="Main navigation"><a href="{up}#demo">Demo</a><a href="{up}adapter-guide/">Compatibility</a><a href="{up}#pro">Pricing</a></nav>
-      <a class="button button-outline nav-action" href="{up}#demo">Try the demo</a>
+      <a class="brand" href="{home}" aria-label="{E(ui['brand'])}"><img src="{up}assets/driveser.png" width="36" height="36" alt="">Driveser</a>
+      <nav aria-label="{E(ui['nav'])}"><a href="{home}#demo">{E(ui['demo'])}</a><a href="{up}{ui['adapters']}"{current}>{E(ui['adapter_link'])}</a><a href="{home}#pro">{E(ui['pricing'])}</a>{other}{menu}</nav>
+      <a class="button button-outline nav-action" href="{home}#demo">{E(ui['try_demo'])}</a>
     </div>
   </header>
   <main id="main">
@@ -111,27 +189,23 @@ def page(g):
         <p class="lead">{E(g['lead'])}</p>
       </div>
     </section>
-    <div class="wrap guide-article">
-{sections}
-        <h2>{E(g['faq_title'])}</h2>
-{faq}
-        <p class="guide-cta"><a class="button button-primary" href="{E(PLAY)}">{E(g['cta'])}</a></p>
-    </div>
+{body}
   </main>
   <footer class="footer">
     <div class="wrap footer-inner">
-      <a class="brand" href="{up}" aria-label="Driveser home"><img src="{up}assets/driveser.png" width="32" height="32" alt="">Driveser</a>
-      <nav aria-label="Footer navigation"><a href="{up}">{E(g['back'])}</a><a href="{up}adapter-guide/">Compatibility</a></nav>
+      <a class="brand" href="{home}" aria-label="{E(ui['brand'])}"><img src="{up}assets/driveser.png" width="32" height="32" alt="">Driveser</a>
+      <nav aria-label="{E(ui['footer_nav'])}"><a href="{up}{ui['adapters']}">{E(ui['adapter_link'])}</a>{links}<a href="https://natasam.github.io/driveser/privacy/">{E(ui['privacy'])}</a></nav>
     </div>
   </footer>
 </body>
 </html>
 """
 
-urls = [HOME, HOME + "adapter-guide/"]
-for g in GUIDES:
+paths = ["", "de/"]
+for g, body in [(g, adapter_body) for g in ADAPTER_PAGES] + [(g, guide_body) for g in GUIDES]:
     d = os.path.join("dist", g["path"]); os.makedirs(d, exist_ok=True)
-    open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(g)); urls.append(HOME + g["path"])
-open("dist/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+    content = body(g, faq_html, PLAY) if body is adapter_body else body(g)
+    open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(g, content)); paths.append(g["path"])
+open("dist/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{HOME}{p}</loc><lastmod>{UPDATED}</lastmod></url>\n" for p in paths) + "</urlset>\n")
 open("dist/robots.txt", "w").write(f"User-agent: *\nDisallow:\n\nSitemap: {HOME}sitemap.xml\n")
-print("built", len(GUIDES), "guides")
+print("built", len(paths) - 2, "pages")

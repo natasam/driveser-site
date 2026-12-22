@@ -229,3 +229,25 @@ a.store-button:hover, a.store-button:focus-visible { border-color: #fff; backgro
 .guide-article ol { padding-left: 1.3rem; display: grid; gap: .55rem; }
 .guide-article .guide-cta { margin-top: 2.6rem; }
 .guide-hero h1 { max-width: 22ch; }
+.guide-article ul:not([role]) { padding-left: 1.3rem; display: grid; gap: .55rem; margin: 0; }
+
+/* Adapter guide (tools/adapter_pages.py) */
+.adapter-article { padding-top: 0; }
+.adapter-article h2:first-child { margin-top: 0; }
+.adapter-list { list-style: none; margin: 1.6rem 0 0; padding: 0; border-top: 1px solid var(--line); }
+.adapter-list li { padding-block: 1.35rem; border-bottom: 1px solid var(--line); }
+.adapter-list h3 { margin: 0; font-size: 1.25rem; }
+.guide-article .adapter-list p { margin-top: .3rem; color: var(--muted); }
+.guide-article .adapter-list .adapter-status { font-weight: 700; }
+.guide-article .adapter-list .adapter-tested { color: #6fd08c; }
+.guide-article .adapter-list .adapter-shop { display: flex; align-items: center; gap: .8rem; margin-top: .9rem; }
+.adapter-disclosure { margin-top: 1rem; }
+.guide-article a:not(.button) { text-underline-offset: .2em; }
+
+/* Room for the language link in the header on phones: the menu gets its own row. */
+@media (max-width: 720px) {
+  .masthead-inner { flex-wrap: wrap; padding-block: .5rem; row-gap: 0; }
+  .masthead nav { width: 100%; justify-content: space-between; gap: .5rem; }
+  .footer nav { flex-wrap: wrap; row-gap: 0; }
+  .footer-inner { flex-wrap: wrap; padding-block: 1rem; }
+}

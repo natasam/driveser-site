@@ -3,12 +3,6 @@ if (demoTabs) {
   const tabs = Array.from(demoTabs.querySelectorAll("a"));
   const panels = Array.from(document.querySelectorAll("[data-demo-panel]"));
   const screen = document.querySelector("#demo-screen");
-  const screenshots = {
-    "scan-view": ["assets/19_codes.png", "Driveser demo scan showing emissions self-checks and fault-code history"],
-    "ask-view": ["assets/17_search_answered.png", "Ask Driveser answering a demo question about 12-volt battery readings"],
-    "report-view": ["assets/10_report.png", "Driveser preview of a sample German-language workshop report"]
-  };
-
   function showPanel(activeIndex) {
     tabs.forEach((tab, index) => {
       const active = index === activeIndex;
@@ -16,9 +10,8 @@ if (demoTabs) {
       tab.tabIndex = active ? 0 : -1;
       panels[index].hidden = !active;
     });
-    const [image, description] = screenshots[panels[activeIndex].id];
-    screen.src = image;
-    screen.alt = description;
+    screen.src = panels[activeIndex].dataset.image;
+    screen.alt = panels[activeIndex].dataset.alt;
   }
 
   demoTabs.setAttribute("role", "tablist");
@@ -62,22 +55,31 @@ const adapterCheck = document.querySelector("[data-adapter-check]");
 if (adapterCheck) {
   const { platform, adapter } = adapterCheck.elements;
   const result = adapterCheck.querySelector("[role='status']");
-  const connectionMessages = {
-    "": "Choose a connection type to see what Driveser supports.",
-    ble: "Bluetooth Low Energy (BLE) is supported on iPhone and Android for ELM327-compatible adapters.",
-    wifi: "Wi-Fi is supported on iPhone and Android for ELM327-compatible adapters. Join the adapter’s Wi-Fi network first.",
-    locked: "An adapter locked to its maker’s app is incompatible with Driveser.",
-    unknown: "Check for Bluetooth LE, Wi-Fi, or classic Bluetooth in your adapter’s specifications. Look for ELM327 compatibility."
-  };
+  const messages = {
+    en: {
+      "": "Choose a connection type to see what Driveser supports.",
+      ble: "Bluetooth Low Energy (BLE) is supported on iPhone and Android for ELM327-compatible adapters.",
+      wifi: "Wi-Fi is supported on iPhone and Android for ELM327-compatible adapters. Join the adapter’s Wi-Fi network first.",
+      classicAndroid: "Android supports classic Bluetooth with ELM327-compatible adapters.",
+      classicIphone: "For iPhone, choose a Bluetooth LE or Wi-Fi ELM327-compatible adapter. Driveser supports classic Bluetooth on Android.",
+      locked: "An adapter locked to its maker’s app is incompatible with Driveser.",
+      unknown: "Check for Bluetooth LE, Wi-Fi, or classic Bluetooth in your adapter’s specifications. Look for ELM327 compatibility."
+    },
+    de: {
+      "": "Wähle eine Verbindung, um zu sehen, was Driveser unterstützt.",
+      ble: "Bluetooth Low Energy (BLE) geht mit iPhone und Android, wenn der Adapter ELM327-kompatibel ist.",
+      wifi: "WLAN geht mit iPhone und Android, wenn der Adapter ELM327-kompatibel ist. Verbinde das Handy zuerst mit dem WLAN des Adapters.",
+      classicAndroid: "Klassisches Bluetooth geht mit Android, wenn der Adapter ELM327-kompatibel ist.",
+      classicIphone: "Fürs iPhone brauchst du einen ELM327-kompatiblen Adapter mit Bluetooth LE oder WLAN. Klassisches Bluetooth unterstützt Driveser nur mit Android.",
+      locked: "Ein Adapter, der nur mit der App seines Herstellers läuft, funktioniert nicht mit Driveser.",
+      unknown: "Schau in den technischen Daten des Adapters nach Bluetooth LE, WLAN oder klassischem Bluetooth, und ob er ELM327-kompatibel ist."
+    }
+  }[document.documentElement.lang];
 
   function updateCompatibility() {
-    if (adapter.value === "classic") {
-      result.textContent = platform.value === "android"
-        ? "Android supports classic Bluetooth with ELM327-compatible adapters."
-        : "For iPhone, choose a Bluetooth LE or Wi-Fi ELM327-compatible adapter. Driveser supports classic Bluetooth on Android.";
-      return;
-    }
-    result.textContent = connectionMessages[adapter.value];
+    const connection = adapter.value !== "classic" ? adapter.value
+      : platform.value === "android" ? "classicAndroid" : "classicIphone";
+    result.textContent = messages[connection];
   }
 
   adapterCheck.hidden = false;
