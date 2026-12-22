@@ -12,7 +12,12 @@ Key facts:
 ## Pages
 
 - [Driveser home](https://driveser.eu/): what it reads, demo, pricing, FAQ
-- [OBD2 adapter compatibility](https://driveser.eu/adapter-guide/): which adapters connect on iPhone and Android
+- [Which OBD2 adapter works with your phone](https://driveser.eu/adapter-guide/): which adapters connect on iPhone and Android, what to avoid, how to connect
+- [Read fault codes with your phone](https://driveser.eu/guides/read-fault-codes-with-phone/): what you need, the steps, what the codes mean
+- [Used-car check with OBD2](https://driveser.eu/guides/used-car-obd-check/): what to look for before you buy
+- [Driveser auf Deutsch](https://driveser.eu/de/): German home page
+- [Welcher OBD2-Adapter passt zu deinem Handy](https://driveser.eu/de/obd2-adapter/): adapter guide in German
+- [Fehlercodes mit dem Handy auslesen](https://driveser.eu/de/fehlercodes-auslesen-mit-dem-handy/): fault-code guide in German
 - [Privacy policy](https://natasam.github.io/driveser/privacy/)
 
 ## Optional

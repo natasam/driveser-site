@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1017">
+  <meta name="description" content="Das iPhone braucht einen OBD2-Adapter mit Bluetooth LE oder WLAN, Android kann auch klassisches Bluetooth. Welche ELM327-Adapter passen und wie du sie verbindest.">
+  <meta property="og:title" content="Welcher OBD2-Adapter passt zu deinem Handy?">
+  <meta property="og:description" content="Das iPhone braucht einen OBD2-Adapter mit Bluetooth LE oder WLAN, Android kann auch klassisches Bluetooth. Welche ELM327-Adapter passen und wie du sie verbindest.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Driveser">
+  <link rel="canonical" href="https://driveser.eu/de/obd2-adapter/">
+  <link rel="alternate" hreflang="en" href="https://driveser.eu/adapter-guide/">
+  <link rel="alternate" hreflang="de" href="https://driveser.eu/de/obd2-adapter/">
+  <link rel="alternate" hreflang="x-default" href="https://driveser.eu/adapter-guide/">
+  <meta property="og:url" content="https://driveser.eu/de/obd2-adapter/">
+  <meta property="og:image" content="https://driveser.eu/assets/share-de.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>OBD2-Adapter für iPhone und Android: welcher passt — Driveser</title>
+  <link rel="icon" href="../../assets/driveser.png" type="image/png">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script src="../../assets/site.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Welcher OBD2-Adapter funktioniert mit dem iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Ein ELM327-kompatibler Adapter mit Bluetooth LE (auch BLE oder Bluetooth 4.0 und höher genannt) oder WLAN. Klassische Bluetooth-Adapter mit PIN funktionieren mit Driveser am iPhone nicht."}}, {"@type": "Question", "name": "Kann ich denselben Adapter mit Android und iPhone nutzen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, wenn er Bluetooth LE oder WLAN hat. Driveser unterstützt beides auf beiden Handys."}}, {"@type": "Question", "name": "Kann der Adapter im Auto stecken bleiben?", "acceptedAnswer": {"@type": "Answer", "text": "Er zieht etwas Strom aus der Autobatterie. Zieh ihn ab, wenn das Auto mehrere Tage steht, außer der Hersteller nennt einen Ruhemodus."}}, {"@type": "Question", "name": "Liest ein teurerer Adapter mehr aus?", "acceptedAnswer": {"@type": "Answer", "text": "Für genormte Fehlercodes und Live-Daten reicht meist ein guter einfacher Adapter. Bessere Adapter sind schneller und übertragen lange Antworten zuverlässiger. Das hilft bei herstellerspezifischen Daten und bei Batterien von Elektroautos."}}, {"@type": "Question", "name": "Kann der Adapter oder Driveser etwas am Auto verändern?", "acceptedAnswer": {"@type": "Answer", "text": "Driveser liest nur. Es löscht keine Codes und ändert keine Einstellungen. Andere Apps können mit demselben Adapter auch ins Auto schreiben."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Driveser", "item": "https://driveser.eu/de/"}, {"@type": "ListItem", "position": 2, "name": "Welcher OBD2-Adapter passt zu deinem Handy?", "item": "https://driveser.eu/de/obd2-adapter/"}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="../../de/" aria-label="Driveser Startseite"><img src="../../assets/driveser.png" width="36" height="36" alt="">Driveser</a>
+      <nav aria-label="Hauptnavigation"><a href="../../de/#demo">Demo</a><a href="../../de/obd2-adapter/" aria-current="page">Adapter</a><a href="../../de/#pro">Preise</a><a href="../../adapter-guide/" lang="en" hreflang="en">English</a>
+        <details class="apps-menu">
+          <summary><span class="apps-long">Weitere Apps</span><span class="apps-short" aria-hidden="true">Apps</span></summary>
+          <ul role="list"><li><a href="https://talas-balkanmusic.eu/">Talas Balkan Radio</a></li><li><a href="https://ingred-app.com/">Ingred</a></li><li><a href="https://whispa-app.com/">Whispa</a></li></ul>
+        </details>
+      </nav>
+      <a class="button button-outline nav-action" href="../../de/#demo">Demo ansehen</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="guide-hero">
+      <div class="wrap">
+        <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Adapter-Ratgeber</p>
+        <h1>Welcher OBD2-Adapter passt zu deinem Handy?</h1>
+        <p class="lead">Fürs iPhone nimmst du einen ELM327-kompatiblen Adapter mit Bluetooth LE. Derselbe Adapter läuft auch mit Android. Klassische Bluetooth-Adapter, die nach einer PIN fragen, gehen nur mit Android.</p>
+      </div>
+    </section>
+    <div class="wrap guide-body">
+      <section aria-labelledby="checker-heading" class="guide-checker">
+        <h2 id="checker-heading">Passt er zu deinem Handy?</h2>
+        <form data-adapter-check hidden>
+          <label for="platform">Handy</label>
+          <select id="platform" name="platform">
+            <option value="iphone">iPhone</option>
+            <option value="android">Android</option>
+          </select>
+          <label for="adapter">Verbindung des Adapters</label>
+          <select id="adapter" name="adapter">
+            <option value="">Verbindung auswählen</option>
+            <option value="ble">Bluetooth Low Energy (BLE)</option>
+            <option value="wifi">WLAN</option>
+            <option value="classic">Klassisches Bluetooth (oft mit PIN)</option>
+            <option value="locked">Adapter nur für die App des Herstellers</option>
+            <option value="unknown">Ich bin nicht sicher</option>
+          </select>
+          <p class="guide-result" role="status" aria-live="polite">Wähle eine Verbindung, um zu sehen, was Driveser unterstützt.</p>
+        </form>
+        <p class="guide-footnote">Driveser prüft zuerst, ob es deinen Adapter erkennt, und bietet dir erst dann Pro an.</p>
+      </section>
+      <section aria-labelledby="connections-heading">
+        <h2 id="connections-heading">Verbindungsarten</h2>
+        <table class="matrix">
+          <thead><tr><th scope="col">Verbindung</th><th scope="col">iPhone</th><th scope="col">Android</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Bluetooth LE</th><td>Geht</td><td>Geht</td></tr>
+            <tr><th scope="row">WLAN</th><td>Geht</td><td>Geht</td></tr>
+            <tr><th scope="row">Klassisches Bluetooth</th><td>Geht nicht</td><td>Geht</td></tr>
+            <tr><th scope="row">Nur für Hersteller-App</th><td>Geht nicht</td><td>Geht nicht</td></tr>
+          </tbody>
+        </table>
+        <p class="guide-footnote">Dein Auto muss OBD2 unterstützen. Welche Codes, Sensoren und Systeme du siehst, hängt davon ab, was das Auto meldet.</p>
+      </section>
+    </div>
+    <div class="wrap guide-article adapter-article">
+        <h2>Drei Adapter zur Auswahl</h2>
+        <p>Alle drei nutzen Bluetooth LE. „Im Einsatz“ schreiben wir nur, wenn wir den Adapter selbst an einem echten Auto benutzt haben. Bei den anderen verlassen wir uns auf die Angaben des Herstellers.</p>
+        <ul class="adapter-list" role="list">
+          <li>
+            <h3>Veepeak BLE</h3>
+            <p class="adapter-status adapter-tested">Bei unseren Testfahrten im Einsatz</p>
+            <p>Bluetooth LE · iPhone · Android</p>
+            <p>Unser eigener Adapter, an einem BMW X4 mit Benzinmotor. Verbinde ihn in der App und nicht in den Bluetooth-Einstellungen des iPhones.</p>
+          </li>
+          <li>
+            <h3>OBDLink CX</h3>
+            <p class="adapter-status">Von uns nicht getestet</p>
+            <p>Bluetooth LE · iPhone · Android</p>
+            <p>Laut Hersteller für iPhone und Android, mit Stromsparmodus. Deutlich teurer als ein einfacher Adapter.</p>
+          </li>
+          <li>
+            <h3>Vgate vLinker MC+</h3>
+            <p class="adapter-status">Von uns nicht getestet</p>
+            <p>Bluetooth LE (Version 4.0) · iPhone · Android</p>
+            <p>Laut Hersteller für iPhone und Android, mit vollem ELM327-Befehlssatz. Es gibt mehrere Versionen: Achte auf Bluetooth 4.0 oder BLE.</p>
+          </li>
+        </ul>
+        <h2>Darauf solltest du beim Kauf achten</h2>
+        <ul>
+          <li>In der Beschreibung steht „ELM327-kompatibel“. Das brauchen Driveser und die meisten anderen OBD2-Apps.</li>
+          <li>Fürs iPhone: „Bluetooth LE“, „BLE“, „Bluetooth 4.0“ oder höher, oder WLAN. Nennt der Verkäufer nur Android und Windows, lass ihn liegen.</li>
+          <li>Bluetooth LE ist bequemer als WLAN. Ein WLAN-Adapter belegt die WLAN-Verbindung des Handys, solange du ihn benutzt.</li>
+          <li>Sehr billigen Kopien, die sich als „ELM327 v2.1“ melden, fehlen oft Befehle. Driveser umgeht das, soweit es geht, und sagt dir, was es nicht lesen konnte.</li>
+        </ul>
+        <h2>Was mit Driveser nicht funktioniert</h2>
+        <ul>
+          <li>Adapter, die nur mit der App ihres Herstellers laufen, etwa BlueDriver, FIXD, Carly und OBDeleven.</li>
+          <li>Klassische Bluetooth-Adapter am iPhone. Mit Android gehen sie.</li>
+          <li>USB- und andere Kabeladapter.</li>
+        </ul>
+        <h2>So verbindest du den Adapter</h2>
+        <ol>
+          <li>Steck den Adapter in die OBD2-Buchse. Sie sitzt meist unter dem Armaturenbrett auf der Fahrerseite.</li>
+          <li>Schalte die Zündung ein. Der Motor kann aus bleiben.</li>
+          <li>Bluetooth LE: Driveser öffnen und den Adapter dort auswählen. Klassisches Bluetooth mit Android: PIN eingeben, meist 1234. WLAN: zuerst in den Handy-Einstellungen mit dem Netz des Adapters verbinden.</li>
+          <li>Driveser testet den Adapter und zeigt, ob er voll oder mit Einschränkungen funktioniert.</li>
+        </ol>
+        <h2>Wenn die Verbindung nicht klappt</h2>
+        <ul>
+          <li>Schließ alle anderen OBD2-Apps, auch auf anderen Handys. Die meisten Adapter sprechen nur mit einer App gleichzeitig.</li>
+          <li>Prüf die Zündung und steck den Adapter ganz hinein. Bleibt sein Licht aus, hat die Buchse vielleicht keinen Strom.</li>
+          <li>Erlaube Driveser den Zugriff auf Bluetooth. Bis Android 11 muss auch der Standort an sein, weil Android ihn für die Bluetooth-Suche verlangt.</li>
+          <li>Hast du einen Bluetooth-LE-Adapter in den Bluetooth-Einstellungen des iPhones gekoppelt, entferne ihn dort und verbinde ihn in der App.</li>
+        </ul>
+        <h2>Fragen und Antworten</h2>
+        <h3>Welcher OBD2-Adapter funktioniert mit dem iPhone?</h3>
+        <p>Ein ELM327-kompatibler Adapter mit Bluetooth LE (auch BLE oder Bluetooth 4.0 und höher genannt) oder WLAN. Klassische Bluetooth-Adapter mit PIN funktionieren mit Driveser am iPhone nicht.</p>
+        <h3>Kann ich denselben Adapter mit Android und iPhone nutzen?</h3>
+        <p>Ja, wenn er Bluetooth LE oder WLAN hat. Driveser unterstützt beides auf beiden Handys.</p>
+        <h3>Kann der Adapter im Auto stecken bleiben?</h3>
+        <p>Er zieht etwas Strom aus der Autobatterie. Zieh ihn ab, wenn das Auto mehrere Tage steht, außer der Hersteller nennt einen Ruhemodus.</p>
+        <h3>Liest ein teurerer Adapter mehr aus?</h3>
+        <p>Für genormte Fehlercodes und Live-Daten reicht meist ein guter einfacher Adapter. Bessere Adapter sind schneller und übertragen lange Antworten zuverlässiger. Das hilft bei herstellerspezifischen Daten und bei Batterien von Elektroautos.</p>
+        <h3>Kann der Adapter oder Driveser etwas am Auto verändern?</h3>
+        <p>Driveser liest nur. Es löscht keine Codes und ändert keine Einstellungen. Andere Apps können mit demselben Adapter auch ins Auto schreiben.</p>
+        <p class="guide-cta actions"><a class="button button-primary" href="https://play.google.com/store/apps/details?id=app.driveser&amp;utm_source=website&amp;utm_medium=owned&amp;utm_campaign=driveser_guides">Driveser bei Google Play holen</a><a class="button button-outline" href="../#demo">Beispiel-Scan ansehen</a></p>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="../../de/" aria-label="Driveser Startseite"><img src="../../assets/driveser.png" width="32" height="32" alt="">Driveser</a>
+      <nav aria-label="Fußnavigation"><a href="../../de/obd2-adapter/">Adapter</a><a href="../../de/fehlercodes-auslesen-mit-dem-handy/">Fehlercodes auslesen</a><a href="https://natasam.github.io/driveser/privacy/">Datenschutz (Englisch)</a></nav>
+    </div>
+  </footer>
+</body>
+</html>
