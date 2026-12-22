@@ -6,7 +6,7 @@ Key facts:
 - Get it: https://play.google.com/store/apps/details?id=app.driveser (App Store version coming soon)
 - Price: free demo car; Driveser Pro is EUR 14.99 a year or EUR 59.99 once for lifetime Pro. The adapter is sold separately.
 - Works with cars that have an OBD2 port: in Europe petrol cars from 2001 and diesels from 2004, in the US all cars from 1996. Systems like ABS and airbags often need manufacturer tools.
-- Privacy: no account, readings stay on the phone, no ads, no tracking. The optional AI chat sends a summary of the scan only with your permission.
+- Privacy: no account, readings stay on the phone, no ads, no tracking.
 - Driveser is not a replacement for a workshop. If a warning light is on, have the car checked.
 
 ## Pages
