@@ -8,17 +8,17 @@ import html
 E = html.escape
 
 ADAPTERS = [
-  dict(name="Veepeak BLE", tested=True, shop=dict(en="", de=""),
+  dict(name="Veepeak BLE", tested=True, shop=dict(en="https://www.amazon.de/dp/B073XKQQQW?tag=driveser-21", de="https://www.amazon.de/dp/B073XKQQQW?tag=driveser-21"),
     en=dict(status="Used in our own test drives", connection="Bluetooth LE",
       note="The adapter we use ourselves, on a petrol BMW X4. Connect inside the app; don't pair it in the iPhone's Bluetooth settings."),
     de=dict(status="Bei unseren Testfahrten im Einsatz", connection="Bluetooth LE",
       note="Unser eigener Adapter, an einem BMW X4 mit Benzinmotor. Verbinde ihn in der App und nicht in den Bluetooth-Einstellungen des iPhones.")),
-  dict(name="OBDLink CX", tested=False, shop=dict(en="", de=""),
+  dict(name="OBDLink CX", tested=False, shop=dict(en="https://www.amazon.de/dp/B08NFLL3NT?tag=driveser-21", de="https://www.amazon.de/dp/B08NFLL3NT?tag=driveser-21"),
     en=dict(status="Not tested by us", connection="Bluetooth LE",
       note="The maker lists iPhone and Android support and a low-power mode. It costs clearly more than a basic adapter."),
     de=dict(status="Von uns nicht getestet", connection="Bluetooth LE",
       note="Laut Hersteller für iPhone und Android, mit Stromsparmodus. Deutlich teurer als ein einfacher Adapter.")),
-  dict(name="Vgate vLinker MC+", tested=False, shop=dict(en="", de=""),
+  dict(name="Vgate vLinker MC+", tested=False, shop=dict(en="https://www.amazon.de/dp/B088LW211V?tag=driveser-21", de="https://www.amazon.de/dp/B088LW211V?tag=driveser-21"),
     en=dict(status="Not tested by us", connection="Bluetooth LE (4.0 version)",
       note="The maker lists iPhone and Android support and the full ELM327 command set. It is sold in several versions, so check that yours says Bluetooth 4.0 or BLE."),
     de=dict(status="Von uns nicht getestet", connection="Bluetooth LE (Version 4.0)",
