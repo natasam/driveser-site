@@ -101,15 +101,8 @@ GUIDES = [
 E = html.escape
 
 def apps_menu(ui):
-    """The menu with the developer's other apps, as on the home pages."""
-    apps = [("https://talas-balkanmusic.eu/", "Talas Balkan Radio"), ("https://ingred-app.com/", "Ingred"), ("https://whispa-app.com/", "Whispa")]
-    items = "".join(f'<li><a href="{u}">{n}</a></li>' for u, n in apps)
-    return f"""
-        <details class="apps-menu">
-          <summary><span class="apps-long">{E(ui['more_apps'])}</span><span class="apps-short" aria-hidden="true">Apps</span></summary>
-          <ul role="list">{items}</ul>
-        </details>
-      """
+    """No apps menu: the site is about Driveser and OBD adapters only (Dec 2026)."""
+    return ""
 
 def alternates(path):
     for pair in TRANSLATIONS:
