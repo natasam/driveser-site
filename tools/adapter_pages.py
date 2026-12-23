@@ -59,6 +59,7 @@ ADAPTER_PAGES = [
         "On an iPhone, remove a Bluetooth LE adapter from the Bluetooth settings if you paired it there, then connect in the app."]),
     ],
     faq=[
+      ("Why do I need an adapter? Can’t the app use CarPlay or Android Auto?", "CarPlay and Android Auto put phone apps on the car’s screen. They don’t give apps the car’s fault codes. Android Auto can share a few basics such as speed, fuel level and mileage, if the car provides them. The fault codes are stored in the car’s control units, for example the engine computer, and the standard way to read them is the OBD2 port. The adapter plugs in there, asks the car for the codes and sends the answers to your phone by Bluetooth or Wi-Fi."),
       ("Which OBD2 adapter works with an iPhone?", "One that is ELM327-compatible and connects by Bluetooth LE (also called BLE or Bluetooth 4.0 and higher) or Wi-Fi. Classic Bluetooth adapters that pair with a PIN don’t work with Driveser on an iPhone."),
       ("Can I use the same adapter on Android and iPhone?", "Yes, if it uses Bluetooth LE or Wi-Fi. Driveser supports both on both phones."),
       ("Can I leave the adapter plugged in?", "It draws a little power from the car battery. Unplug it if the car stands for several days, unless the maker says it has a sleep mode."),
@@ -98,6 +99,7 @@ ADAPTER_PAGES = [
         "Hast du einen Bluetooth-LE-Adapter in den Bluetooth-Einstellungen des iPhones gekoppelt, entferne ihn dort und verbinde ihn in der App."]),
     ],
     faq=[
+      ("Warum brauche ich einen Adapter? Geht das nicht über CarPlay oder Android Auto?", "CarPlay und Android Auto bringen Handy-Apps auf den Bildschirm im Auto. Die Fehlercodes des Autos geben sie nicht an Apps weiter. Android Auto kann ein paar Grunddaten wie Geschwindigkeit, Tankfüllung und Kilometerstand teilen, wenn das Auto sie liefert. Die Fehlercodes liegen in den Steuergeräten, zum Beispiel im Motorsteuergerät, und der übliche Weg dorthin ist die OBD2-Buchse. Dort steckt der Adapter, fragt die Codes ab und schickt die Antworten per Bluetooth oder WLAN an dein Handy."),
       ("Welcher OBD2-Adapter funktioniert mit dem iPhone?", "Ein ELM327-kompatibler Adapter mit Bluetooth LE (auch BLE oder Bluetooth 4.0 und höher genannt) oder WLAN. Klassische Bluetooth-Adapter mit PIN funktionieren mit Driveser am iPhone nicht."),
       ("Kann ich denselben Adapter mit Android und iPhone nutzen?", "Ja, wenn er Bluetooth LE oder WLAN hat. Driveser unterstützt beides auf beiden Handys."),
       ("Kann der Adapter im Auto stecken bleiben?", "Er zieht etwas Strom aus der Autobatterie. Zieh ihn ab, wenn das Auto mehrere Tage steht, außer der Hersteller nennt einen Ruhemodus."),

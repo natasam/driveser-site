@@ -11,7 +11,7 @@ HOME = "https://driveser.eu/"
 PLAY = "https://play.google.com/store/apps/details?id=app.driveser&utm_source=website&utm_medium=owned&utm_campaign=driveser_guides"
 
 # When a page's text last changed, for sitemap.xml. Update it with the text.
-UPDATED = "2026-12-22"
+UPDATED = "2026-12-23"
 
 # The same page in both languages. Search engines need each version to name itself and the other.
 TRANSLATIONS = [
