@@ -14,34 +14,34 @@ ADAPTERS = [
     de=dict(status="Bei unseren Testfahrten im Einsatz", connection="Bluetooth LE",
       note="Unser eigener Adapter, an einem BMW X4 mit Benzinmotor. Verbinde ihn in der App und nicht in den Bluetooth-Einstellungen des iPhones.")),
   dict(name="OBDLink CX", tested=False, shop=dict(en="https://www.amazon.de/dp/B08NFLL3NT?tag=driveser-21", de="https://www.amazon.de/dp/B08NFLL3NT?tag=driveser-21"),
-    en=dict(status="Not tested by us", connection="Bluetooth LE",
+    en=dict(status="", connection="Bluetooth LE",
       note="The maker lists iPhone and Android support and a low-power mode. It costs clearly more than a basic adapter."),
-    de=dict(status="Von uns nicht getestet", connection="Bluetooth LE",
+    de=dict(status="", connection="Bluetooth LE",
       note="Laut Hersteller für iPhone und Android, mit Stromsparmodus. Deutlich teurer als ein einfacher Adapter.")),
   dict(name="Vgate vLinker MC+", tested=False, shop=dict(en="https://www.amazon.de/dp/B088LW211V?tag=driveser-21", de="https://www.amazon.de/dp/B088LW211V?tag=driveser-21"),
-    en=dict(status="Not tested by us", connection="Bluetooth LE (4.0 version)",
+    en=dict(status="", connection="Bluetooth LE (4.0 version)",
       note="The maker lists iPhone and Android support and the full ELM327 command set. It is sold in several versions, so check that yours says Bluetooth 4.0 or BLE."),
-    de=dict(status="Von uns nicht getestet", connection="Bluetooth LE (Version 4.0)",
+    de=dict(status="", connection="Bluetooth LE (Version 4.0)",
       note="Laut Hersteller für iPhone und Android, mit vollem ELM327-Befehlssatz. Es gibt mehrere Versionen: Achte auf Bluetooth 4.0 oder BLE.")),
   dict(name="Veepeak OBDCheck BLE+", tested=False, shop=dict(en="https://www.amazon.de/dp/B076XVQMVS?tag=driveser-21", de="https://www.amazon.de/dp/B076XVQMVS?tag=driveser-21"),
-    en=dict(status="Not tested by us", connection="Bluetooth LE on iPhone, classic Bluetooth on Android",
+    en=dict(status="", connection="Bluetooth LE on iPhone, classic Bluetooth on Android",
       note="The bigger sibling of the adapter we use. The maker lists Bluetooth LE for iPhone and classic Bluetooth for Android. On an iPhone, connect inside the app."),
-    de=dict(status="Von uns nicht getestet", connection="Bluetooth LE am iPhone, klassisches Bluetooth an Android",
+    de=dict(status="", connection="Bluetooth LE am iPhone, klassisches Bluetooth an Android",
       note="Das größere Modell unseres eigenen Adapters. Laut Hersteller Bluetooth LE für das iPhone und klassisches Bluetooth für Android. Am iPhone in der App verbinden.")),
   dict(name="Vgate iCar Pro Bluetooth 4.0", tested=False, shop=dict(en="https://www.amazon.de/dp/B071D8SYXN?tag=driveser-21", de="https://www.amazon.de/dp/B071D8SYXN?tag=driveser-21"),
-    en=dict(status="Not tested by us", connection="Bluetooth LE (4.0 version)",
+    en=dict(status="", connection="Bluetooth LE (4.0 version)",
       note="A small, lower-priced adapter. The maker lists iPhone and Android support. There is also a Wi-Fi and an older Bluetooth version, so check that yours says Bluetooth 4.0 or BLE."),
-    de=dict(status="Von uns nicht getestet", connection="Bluetooth LE (Version 4.0)",
+    de=dict(status="", connection="Bluetooth LE (Version 4.0)",
       note="Ein kleiner, günstigerer Adapter. Laut Hersteller für iPhone und Android. Es gibt auch eine WLAN- und eine ältere Bluetooth-Version: Achte auf Bluetooth 4.0 oder BLE.")),
   dict(name="Vgate vLinker FD+", tested=False, shop=dict(en="https://www.amazon.de/dp/B08H8JHWP2?tag=driveser-21", de="https://www.amazon.de/dp/B08H8JHWP2?tag=driveser-21"),
-    en=dict(status="Not tested by us", connection="Bluetooth LE (4.0 version)",
+    en=dict(status="", connection="Bluetooth LE (4.0 version)",
       note="The maker lists iPhone, Android and Windows support. It is built with Ford and Mazda owners in mind, and works as a normal OBD2 adapter on other cars."),
-    de=dict(status="Von uns nicht getestet", connection="Bluetooth LE (Version 4.0)",
+    de=dict(status="", connection="Bluetooth LE (Version 4.0)",
       note="Laut Hersteller für iPhone, Android und Windows. Gedacht vor allem für Ford und Mazda, an anderen Autos ein normaler OBD2-Adapter.")),
   dict(name="Veepeak Mini Bluetooth", tested=False, shop=dict(en="https://www.amazon.de/dp/B011NSX27A?tag=driveser-21", de="https://www.amazon.de/dp/B011NSX27A?tag=driveser-21"),
-    en=dict(status="Not tested by us · Android only", connection="Classic Bluetooth",
+    en=dict(status="Android only", phones="Android", connection="Classic Bluetooth",
       note="A low-priced adapter for Android phones. The maker says it does not work with iPhones. Pair it with the PIN when Android asks, usually 1234."),
-    de=dict(status="Von uns nicht getestet · nur Android", connection="Klassisches Bluetooth",
+    de=dict(status="Nur Android", phones="Android", connection="Klassisches Bluetooth",
       note="Ein günstiger Adapter für Android-Handys. Laut Hersteller nicht für das iPhone. Bei der Kopplung die PIN eingeben, meist 1234.")),
 ]
 
@@ -134,10 +134,11 @@ def adapter_card(adapter, g):
     status = "adapter-status adapter-tested" if adapter["tested"] else "adapter-status"
     shop = f"""
             <p class="adapter-shop"><a class="button button-outline" href="{E(link)}" rel="sponsored nofollow noopener">{E(g['buy'])}</a> <strong>{E(g['ad'])}</strong></p>""" if link else ""
+    status_line = f"""
+            <p class="{status}">{E(text['status'])}</p>""" if text["status"] else ""
     return f"""          <li>
-            <h3>{E(adapter['name'])}</h3>
-            <p class="{status}">{E(text['status'])}</p>
-            <p>{E(text['connection'])} · iPhone · Android</p>
+            <h3>{E(adapter['name'])}</h3>{status_line}
+            <p>{E(text['connection'])} · {E(text.get('phones', 'iPhone · Android'))}</p>
             <p>{E(text['note'])}</p>{shop}
           </li>"""
 
