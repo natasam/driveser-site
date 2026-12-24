@@ -228,7 +228,7 @@ a.store-button:hover, a.store-button:focus-visible { border-color: #fff; backgro
 .guide-article .adapter-list .adapter-status { font-weight: 700; }
 .guide-article .adapter-list .adapter-tested { color: #6fd08c; }
 .guide-article .adapter-list .adapter-shop { display: flex; align-items: center; gap: .8rem; margin-top: .9rem; }
-.guide-article .adapter-list .adapter-shop strong { font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.guide-article .adapter-list .adapter-shop strong { font-size: .58rem; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
 .adapter-disclosure { margin-top: 1rem; }
 .guide-article a:not(.button) { text-underline-offset: .2em; }
 
